@@ -57,7 +57,7 @@ body{
 .lrn-fox{font-size:54px;animation:foxB 2s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.1))}
 .lrn-speech{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 18px;font-size:18px;font-weight:700;color:#2d3436;box-shadow:0 2px 10px rgba(0,0,0,.08);max-width:280px}
 .lrn-card{background:#fff;border-radius:24px;padding:18px 50px;box-shadow:0 6px 30px rgba(0,0,0,.1);text-align:center;min-width:180px}
-.lrn-card .lrn-emoji{font-size:72px;display:block;line-height:1.2}
+.lrn-card .lrn-emoji{font-size:120px;display:block;line-height:1.2}
 .lrn-card .lrn-letter{font-size:80px;font-weight:900;color:#FF6B35;display:block;letter-spacing:6px}
 .lrn-card .lrn-word{font-size:48px;font-weight:800;color:#FF6B35;display:block;letter-spacing:8px;margin-top:4px}
 .lrn-dots{display:flex;gap:6px;justify-content:center}
@@ -107,9 +107,9 @@ body{
 
 /* QUESTION */
 .q-area{position:relative;z-index:5;padding:4px 14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:120px}
+.q-emoji{font-size:160px;text-align:center;line-height:1.3;display:block;padding:6px 0}
 .q-prompt{font-size:20px;font-weight:700;color:#2d3436;background:rgba(255,255,255,.9);padding:8px 24px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;align-items:center;gap:8px}
 .q-prompt .q-target{font-size:34px;font-weight:900;color:#FF6B35}
-.q-prompt .q-emoji{font-size:40px}
 .q-opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .q-opt{background:#fff;border:3px solid #e0e0e0;border-radius:16px;padding:8px 20px;font-size:26px;font-weight:700;color:#2d3436;cursor:pointer;transition:all .15s;font-family:inherit;min-width:60px;text-align:center}
 .q-opt:hover{transform:translateY(-2px);border-color:#FF8C42;box-shadow:0 3px 12px rgba(255,140,66,.2)}
@@ -151,10 +151,10 @@ body{
 @media(max-width:700px){
 .w-title{font-size:36px}.w-title small{font-size:18px}.w-fox{font-size:56px}.w-bubble{font-size:18px;padding:10px 16px;max-width:200px}.s-btn{font-size:28px;padding:16px 50px}
 .lv-card{width:140px;padding:12px}.lv-card .lv-icon{font-size:32px}.lv-header h2{font-size:20px}
-.lrn-card .lrn-emoji{font-size:48px}.lrn-card .lrn-letter{font-size:56px}.lrn-card .lrn-word{font-size:34px}
+.lrn-card .lrn-emoji{font-size:80px}.lrn-card .lrn-letter{font-size:56px}.lrn-card .lrn-word{font-size:34px}
 .st-n{width:34px;height:34px;font-size:12px}.dst .st-n{width:40px;height:40px;font-size:18px}
 .p-player{font-size:30px}.fox-guide .fox{font-size:36px}.fox-guide .speech{font-size:14px;padding:6px 10px;max-width:180px}
-.q-prompt{font-size:16px;padding:6px 16px}.q-prompt .q-target{font-size:26px}.q-opt{font-size:20px;padding:6px 14px;min-width:50px}
+.q-emoji{font-size:100px}.q-prompt{font-size:16px;padding:6px 16px}.q-prompt .q-target{font-size:26px}.q-opt{font-size:20px;padding:6px 14px;min-width:50px}
 .celeb-t{font-size:28px}.celeb-big{font-size:44px}.dest-title{font-size:30px}.dest-icon{font-size:48px}
 }
 </style>
@@ -221,6 +221,7 @@ body{
     <div class="p-player" id="pPlayer">🦊</div>
   </div>
   <div class="q-area" id="qArea">
+    <div class="q-emoji" id="qEmoji"></div>
     <div class="q-prompt" id="qPrompt">Find → <span class="q-target" id="qTarget">?</span></div>
     <div class="q-opts" id="qOpts"></div>
   </div>
@@ -518,7 +519,8 @@ function genWordQ(lv){
   const dist=shuf(pool).slice(0,3);
   const opts=shuf([target.w,...dist]);
   // Word quiz: Show ONLY emoji, NO word in prompt
-  document.getElementById('qPrompt').innerHTML=`${target.e} <span style="font-size:18px;font-weight:400">Which word?</span>`;
+  document.getElementById('qEmoji').textContent=target.e;
+  document.getElementById('qPrompt').innerHTML=`<span style="font-size:18px;font-weight:400">Which word?</span>`;
   document.getElementById('boardSpeech').textContent=`Find the word! 🔍`;
   showOpts(opts,target.w,false);
   // Don't speak the word - just say "Find the word!"
